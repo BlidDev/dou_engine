@@ -1,3 +1,4 @@
+#include "espch.h"
 #include "systems/renderersys.h"
 #include "systems/rendering/uniforms.h"
 #include "systems/rendering/batching.h"
@@ -113,7 +114,7 @@ namespace engine {
 
       glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-      counter.summery();
+      //counter.summery();
     }
 
 
