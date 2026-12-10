@@ -1,3 +1,4 @@
+#include "espch.h"
 #include "renderer.h"
 #include "manager.h"
 #include "texture.h"
@@ -63,7 +64,7 @@ namespace engine {
 
 
     LayerAtrb::LayerAtrb() {
-        depth = false;
+        depth = true;
         wireframe = false;
     }
 

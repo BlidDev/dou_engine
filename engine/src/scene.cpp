@@ -1,5 +1,7 @@
-#include "scene.h"
-#include "entity.h"
+#include "espch.h"
+#include "cache_helper.hpp"
+#include "components/camera.h"
+#include "components/transform.h"
 #include "manager.h"
 
 namespace engine {
@@ -41,14 +43,25 @@ namespace engine {
         return it->first;
     }
 
-    void Scene::remove_entity(UUID uuid) {
-        Entity e = uuid_to_entity(uuid);
-        if (e.is_child()) {
-            e.get_parent().remove_child(uuid);
+    void Scene::remove_entity(UUID uuid, bool delete_children) {
+        DeleteCache<MAX_DELETE_CACHE> cache; cache.fill(UUID::null);
+        size_t index = 0;
+        remove_entity_helper(this, uuid, cache, index, delete_children);
+    }
+
+    void Scene::set_main_camera(const UUID& new_cam) {
+        Entity tmp = uuid_to_entity(new_cam);
+        if (!tmp.has_component<CameraComp>()) {
+            DU_CORE_ERROR("Trying to set {} as main camera but it has no Camera component attached", new_cam);
+            return;
         }
 
-        uuids.erase(uuid);
-        registry.destroy(e.id());
+        if (!tmp.has_component<TransformComp>()) {
+            DU_CORE_ERROR("Trying to set {} as main camera but it has no Transform component attached", new_cam);
+            return;
+        }
+
+        main_camera = new_cam;
     }
 
     void Scene::register_shader(const std::filesystem::path& path) {
