@@ -3,96 +3,81 @@
 Dou Engine is a small and relatively complex DoD 3D game engine written in C++.
 This engine started as a small 2 day personal project and pretty quickly grown into a relatively complex (and still in fact, personal) one. 
 
-This is the core engine library, there's also [Whisk - a GUI based editor](https://github.com/BlidDev/Whisk) for Dou. Check it out!
+This repository contains the core engine library. There is also [Whisk](https://github.com/BlidDev/Whisk), a GUI-based editor for Dou.
 
+> [!NOTE]
+> Dou Engine was created for learning and fun. It is not intended for use as a production-ready engine, but you are welcome to use it for any other purpose.
 
-#### _Disclaimer_
-_DouEngine was created purely for learning/fun purpose and by **no means** was meant not recommend to be used as an actual engine for your games, have fun using it for anything else though!_
+![Example scene](screenshots/demo_scene.png)
 
-![Very cool example scene](screenshots/demo_scene.png)
-<br>
+## Main Features
 
----
+### Core
 
-## List of main features
-- ### Base:
-    - Scene based workflow (easily interchangeable)
-    - ECS based (using EnTT)
-    - Entity hierarchy 
-    - Support for both native and Lua scripts
-    - Efficient and cached resource management
-    - Read and write project and scene custom YAML files
-- ### Rendering
-    - Camera post processing support
-    - Minimal (but functional) lighting calculations
-    - Layer based rendering
-    - Custom model file
-- ### Physics
-    - AABB collision system
-    - Complex on-intersect behaviour using either Lua or C++
-    - Basic physics calculation system
+- Scene-based workflow with interchangeable scenes
+- ECS powered by EnTT
+- Entity hierarchy
+- Native C++ and Lua scripting support
+- Efficient, cached resource management
+- Reading and writing for custom project and scene YAML files
 
+### Rendering
 
+- Camera post-processing support
+- Basic but functional lighting calculations
+- Layer-based rendering
+- Custom model file format
 
-<br>
-<hr style="border:2px solid darkgray">
-<br>
+### Physics
 
-
+- AABB collision system
+- Lua- and C++-based intersection behavior
+- Basic physics calculations
 
 ## Building From Source
 
-In your terminal run the following lines:
+Clone the repository and initialize its submodules:
 
 ```bash
 git clone https://github.com/BlidDev/dou_engine
 cd dou_engine
-git submodule update --init
-mkdir build && cd build
-
-# Adjust for your liking
-cmake .. -DCMAKE_BUILD_TYPE=Debug/Release -G Ninja/... -DEXAMPLE_GAME=On/Off
-ninja # or make
-cd ../
+git submodule update --init --recursive
 ```
 
-The engine files can be found in the `bin` directory along with the compiled example game if you enabled the option.
+Create a build directory and configure the project:
 
+```bash
+mkdir build
 
-<br>
-<hr style="border:2px solid darkgray">
+./utils/generate_[linux/windows].[sh/bat]
+```
 
 ## Making Your First Project
-Check out the [First Project](engine/include/engine.h) wiki page in order to create and run you first project in Dou!
 
-<br>
-<hr style="border:2px solid darkgray">
-<br>
+For an introduction to creating and running a project, see the [First Project guide](engine/include/engine.h).
 
-## Documentation 
-You can find everything over on the [Dou wiki](). If you encounter something that's not documented let me know and I'll add a wiki page as soon a possible.
+## Documentation
 
-<hr style="border:2px solid darkgray">
-<br>
+Documentation is maintained on the [Dou wiki](https://github.com/BlidDev/dou_engine/wiki). If something is missing or unclear, please open an issue so it can be documented.
 
-## Known bugs/ incomplete features
-- #### Physics:
-    - Rotations are purely for show, they don't take affect in the collision checking, AABB means the collider is fixed to the object's size with no rotation.
-    - While the physics engine does support non static object being pushed it can rarely cause unexpected behavior like unwanted velocity increase.
-    - Setting an object's `mass`/`velocity`/`gravity` too high or too low can cause unexpected behavior.
+## Known Bugs and Incomplete Features
 
-    - **As you can probably can tell from the previous bugs the AABB system isn't quite finished; It's on top priority but is really basic in this version.**
+### Physics
 
-- #### Rendering
-    - While the lighting system does work **shadows are not implemented yet** unfortunately, meaning enclosed areas are still affected by outside lights for example.
+- Rotations do not affect collision checks. AABB colliders remain aligned with the object's dimensions rather than rotating with it.
+- Pushing non-static objects can occasionally produce unexpected behavior, including unwanted velocity increases.
+- Extremely high or low values for `mass`, `velocity`, or `gravity` can produce unexpected behavior.
+- The AABB system is basic and remains a top development priority.
 
-- #### Other
-    - The Lua support is pretty rich but sometimes a C++ function will miss a Lua binding, so let me know if you encounter a missing function!
+### Rendering
 
+- The lighting system is functional, but shadows are not implemented yet. As a result, enclosed areas can still be affected by lights outside those areas.
 
-<br>
-<br>
-<br>
+- Layering and rendering of transparent textures isn't implemented yet.
+
+### Other
+
+- Lua support is extensive, but some C++ functions may not yet have Lua bindings. If you encounter a missing binding, please open an issue.
 
 ---
 Have Fun! :D
